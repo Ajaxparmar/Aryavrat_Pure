@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# order data (customer PII, generated at runtime)
+/data/orders.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

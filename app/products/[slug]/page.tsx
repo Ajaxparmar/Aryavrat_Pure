@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import ProductPlaceholder from "@/components/ProductPlaceholder";
-import BuyForm from "@/components/BuyForm";
+import ProductImage from "@/components/ProductImage";
+import BuyModal from "@/components/BuyModal";
 import { products, getProductBySlug } from "@/lib/products";
 
 export function generateStaticParams() {
@@ -39,12 +39,10 @@ export default async function ProductPage({
       </Link>
 
       <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <ProductPlaceholder
-          hindiName={product.hindiName}
-          name={product.name}
-          colorFrom={product.colorFrom}
-          colorTo={product.colorTo}
+        <ProductImage
+          product={product}
           className="aspect-square w-full rounded-2xl"
+          sizes="(min-width: 768px) 40vw, 100vw"
         />
 
         <div>
@@ -53,12 +51,9 @@ export default async function ProductPage({
           <p className="mt-4 text-base font-medium text-emerald-700">{product.tagline}</p>
           <p className="mt-4 leading-relaxed text-stone-700">{product.description}</p>
 
-          <a
-            href="#buy"
-            className="mt-6 inline-block rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
-          >
-            Buy Now
-          </a>
+          <div className="mt-6">
+            <BuyModal product={product} />
+          </div>
 
           <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
             <div>
@@ -100,10 +95,6 @@ export default async function ProductPage({
             ))}
           </ul>
         </div>
-      </div>
-
-      <div className="mt-14 max-w-xl">
-        <BuyForm product={product} />
       </div>
     </div>
   );

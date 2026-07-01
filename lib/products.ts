@@ -12,6 +12,7 @@ export type Product = {
   shelfLife: string;
   colorFrom: string;
   colorTo: string;
+  image?: string;
 };
 
 export const products: Product[] = [
@@ -42,6 +43,7 @@ export const products: Product[] = [
     shelfLife: "6 months from date of manufacture (unopened, stored in cool and dry place)",
     colorFrom: "#3F4D23",
     colorTo: "#5C7A2E",
+    image: "/products/mustard-oil.jpeg",
   },
   {
     id: 2,
@@ -71,6 +73,7 @@ export const products: Product[] = [
     shelfLife: "12 months from date of manufacture (unopened)",
     colorFrom: "#6B4226",
     colorTo: "#8B5E34",
+    image: "/products/pure-ghee.jpeg",
   },
   {
     id: 3,
@@ -132,6 +135,7 @@ export const products: Product[] = [
     shelfLife: "28 months (honey does not expire if stored correctly — cool, dark, and dry)",
     colorFrom: "#B8860B",
     colorTo: "#D4A017",
+    image: "/products/wild-honey.jpeg",
   },
   {
     id: 5,
@@ -161,6 +165,7 @@ export const products: Product[] = [
     shelfLife: "12 months from manufacture (store in cool, dry place away from moisture)",
     colorFrom: "#4A2C17",
     colorTo: "#6B3E1F",
+    image: "/products/jaggery.jpeg",
   },
   {
     id: 6,
@@ -190,6 +195,7 @@ export const products: Product[] = [
     shelfLife: "18 months from grinding (store in airtight container away from light and moisture)",
     colorFrom: "#7A1F1F",
     colorTo: "#A62828",
+    image: "/products/red-chilli-powder.jpeg",
   },
   {
     id: 7,
@@ -219,6 +225,7 @@ export const products: Product[] = [
     shelfLife: "24 months from grinding (store away from light and moisture)",
     colorFrom: "#C68A00",
     colorTo: "#E0A800",
+    image: "/products/turmeric-powder.jpeg",
   },
   {
     id: 8,
@@ -248,6 +255,7 @@ export const products: Product[] = [
     shelfLife: "18 months from grinding (store away from moisture and heat)",
     colorFrom: "#3D5C2A",
     colorTo: "#547A3A",
+    image: "/products/coriander-powder.jpeg",
   },
 ];
 

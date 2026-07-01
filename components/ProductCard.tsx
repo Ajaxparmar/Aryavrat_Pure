@@ -1,17 +1,16 @@
 import Link from "next/link";
 import type { Product } from "@/lib/products";
-import ProductPlaceholder from "@/components/ProductPlaceholder";
+import ProductImage from "@/components/ProductImage";
+import BuyModal from "@/components/BuyModal";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <Link href={`/products/${product.slug}`}>
-        <ProductPlaceholder
-          hindiName={product.hindiName}
-          name={product.name}
-          colorFrom={product.colorFrom}
-          colorTo={product.colorTo}
+        <ProductImage
+          product={product}
           className="aspect-4/3 w-full"
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
         />
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-5">
@@ -28,12 +27,7 @@ export default function ProductCard({ product }: { product: Product }) {
           >
             View details →
           </Link>
-          <Link
-            href={`/products/${product.slug}#buy`}
-            className="rounded-full bg-emerald-700 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-800"
-          >
-            Buy Now
-          </Link>
+          <BuyModal product={product} trigger="compact" />
         </div>
       </div>
     </div>

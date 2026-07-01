@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Header() {
@@ -5,9 +6,7 @@ export default function Header() {
     <header className="sticky top-0 z-10 border-b border-black/5 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-3">
-          <span className="text-2xl" aria-hidden>
-            🌿
-          </span>
+          <Image src="/logo.png" alt="Aryavrat Pure" width={68} height={54} priority />
           <span className="flex flex-col leading-none">
             <span className="font-serif text-xl font-bold text-stone-900">आर्यावर्त</span>
             <span className="text-[11px] uppercase tracking-[0.2em] text-emerald-700">
